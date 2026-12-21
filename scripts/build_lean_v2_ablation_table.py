@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Ablation table for Lean-PatchKV v2."""
+"""Ablation table for Lean-RefitKV v2."""
 import json
 from pathlib import Path
 
@@ -21,8 +21,8 @@ rows = [
     ("Fixed-input probe (no cross-layer)", "fixed_input_probe"),
     ("Without readout weighting", "no_readout_weight"),
     ("256-token active probe", "probe_256"),
-    ("\\textbf{PatchKV} (128-token probe)", "patchkv"),
-    ("\\textbf{PatchKV-T16}", "patchkv_t16"),
+    ("\\textbf{RefitKV} (128-token probe)", "patchkv"),
+    ("\\textbf{RefitKV-T16}", "patchkv_t16"),
     ("CacheBlend-15\\% (token replay)", "cacheblend_15"),
 ]
 body = []

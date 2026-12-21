@@ -1,16 +1,18 @@
-# PatchKV
+# RefitKV
 
-Official code and Triton kernel release for **PatchKV: In-Place KV Cache Patching for Online Multi-Layer LoRA Serving** (PVLDB Vol. 20 / VLDB 2027).
+Official code and Triton kernel release for **RefitKV: In-Place KV Cache Patching for Online Multi-Layer LoRA Serving** (PVLDB Vol. 20 / VLDB 2027).
 
-**Authors:** Yu Yan, Yinghan Shen, and Xuhui Jiang (DataArc Tech, Shenzhen, China)
+**Authors:** Yu Yan, Yinghan Shen\*, and Xuhui Jiang (DataArc Tech, Shenzhen, China) — \*Corresponding author (`shenyinghan@dataarctech.com`).
 
 ## Overview
 
-PatchKV maintains a single PagedAttention KV pool across online multi-layer LoRA-TTT steps and specialist adapter swaps without full re-prefill or dual-pool decode attention reads:
+RefitKV maintains a single PagedAttention KV pool across online multi-layer LoRA-TTT steps and specialist adapter swaps without full re-prefill or dual-pool decode attention reads:
 
 1. **Prefix Certificate (`src/ltkv/evokv_core.py`, `src/ltkv/lean_patchkv.py`)**: Null-space projection and deadzone gating keep certified prefix pages bit-identical across commits and skip them during writeback.
 2. **Cross-Layer KV Patch & Damped RMS Writeback (`src/ltkv/triton_sparse_paged.py`)**: Fused 64-bit sparse-page Triton kernels gather active pages, unwrap RoPE in FP32, apply batched rank-*R* patch factors from a load-time ridge map and compact drift witness, and scatter BF16 updates in place with zero-update-exact damped RMS rescaling.
 3. **Dirty-Page Commit Window**: Checkpoints modified pages in GPU HBM or pinned host DRAM for bit-exact rollback and single-pool collapse on confirmation.
+
+*(Note: some internal module and script identifiers retain the development codename `lean_patchkv` to keep import paths and reproducibility commands unchanged.)*
 
 ## Repository Layout
 
@@ -39,8 +41,8 @@ Tested with PyTorch 2.11 and Triton 3.6 on NVIDIA H100 (80 GB) GPUs.
 ## Citation
 
 ```bibtex
-@article{yan2027patchkv,
-  title={PatchKV: In-Place KV Cache Patching for Online Multi-Layer LoRA Serving},
+@article{yan2027refitkv,
+  title={RefitKV: In-Place KV Cache Patching for Online Multi-Layer LoRA Serving},
   author={Yan, Yu and Shen, Yinghan and Jiang, Xuhui},
   journal={Proceedings of the VLDB Endowment},
   volume={20},

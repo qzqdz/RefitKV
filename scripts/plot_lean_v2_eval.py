@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lean-PatchKV v2 evaluation figure: (a) per-model KL, (b) 32K queue TTFT, (c) writeback scaling."""
+"""Lean-RefitKV v2 evaluation figure: (a) per-model KL, (b) 32K queue TTFT, (c) writeback scaling."""
 from __future__ import annotations
 
 import json
@@ -48,7 +48,7 @@ def panel_accuracy(ax):
     v = np.array(vals)
     x = np.arange(len(names))
     w = 0.2
-    labels = ["Stale-Reuse", "Stale-T16", "PatchKV", "PatchKV-T16"]
+    labels = ["Stale-Reuse", "Stale-T16", "RefitKV", "RefitKV-T16"]
     cols = [C["fk"], C["st"], C["pk"], C["t16"]]
     for j in range(4):
         ax.bar(x + (j - 1.5) * w, v[:, j], w, color=cols[j], label=labels[j], edgecolor="white", linewidth=0.3)
@@ -64,7 +64,7 @@ def panel_accuracy(ax):
 def panel_queue(ax):
     files = [("queue_32k_r6_qwen3_8b.json", "Qwen3-8B"), ("queue_32k_r3_ministral_8b.json", "Ministral-3-8B")]
     modes = [("full_reprefill_cow", "RePref(CoW)", C["rp"]), ("cacheblend_15_cow", "CB15(CoW)", C["cb"]),
-             ("forkkv_proj", "Stale-Reuse", C["fk"]), ("lean_patchkv", "PatchKV", C["pk"]), ("lean_patchkv_t16", "Patch-T16", C["t16"])]
+             ("forkkv_proj", "Stale-Reuse", C["fk"]), ("lean_patchkv", "RefitKV", C["pk"]), ("lean_patchkv_t16", "Refit-T16", C["t16"])]
     have = [(f, n) for f, n in files if (RUNS / f).exists()]
     w = 0.155
     for i, (fn, nm) in enumerate(have):
@@ -156,9 +156,9 @@ def fig_ablation():
     axes[2].set_xticks([1, 2, 3, 4]); axes[2].set_xlabel("Sequential commit")
     for ax in axes:
         ax.set_ylim(0.2, 1.2)
-    axes[0].set_title("(a) PatchKV-T16 by commit size", y=-0.56, fontsize=8.8)
-    axes[1].set_title("(b) PatchKV by context length", y=-0.56, fontsize=8.8)
-    axes[2].set_title("(c) PatchKV over four commits", y=-0.56, fontsize=8.8)
+    axes[0].set_title("(a) RefitKV-T16 by commit size", y=-0.56, fontsize=8.8)
+    axes[1].set_title("(b) RefitKV by context length", y=-0.56, fontsize=8.8)
+    axes[2].set_title("(c) RefitKV over four commits", y=-0.56, fontsize=8.8)
     h, l = axes[0].get_legend_handles_labels()
     fig.legend(h, l, ncol=3, loc="upper center", bbox_to_anchor=(0.5, 1.0), frameon=False)
     fig.subplots_adjust(left=0.08, right=0.99, top=0.86, bottom=0.33, wspace=0.28)
@@ -188,7 +188,7 @@ def fig_scatter():
     ax.set_xscale("log"); ax.set_yscale("log")
     ax.set_xlim(lo * 0.8, hi * 1.2); ax.set_ylim(lo * 0.8, hi * 1.2)
     ax.set_xlabel("Stale-Reuse KL (nats)")
-    ax.set_ylabel("PatchKV-T16 KL (nats)")
+    ax.set_ylabel("RefitKV-T16 KL (nats)")
     ax.grid(lw=0.4, alpha=0.5)
     ax.legend(ncol=2, fontsize=7.6, loc="upper left", frameon=False, handletextpad=0.2, columnspacing=0.6, markerscale=1.4)
     fig.subplots_adjust(left=0.20, right=0.98, top=0.98, bottom=0.20)
@@ -203,7 +203,7 @@ fig_scatter()
 def fig_load():
     pairs = [("qwen3_8b", "Qwen3-8B"), ("ministral_8b", "Ministral-3-8B")]
     modes = [("full_reprefill", "Re-Prefill", C["rp"], "o"), ("forkkv_proj", "Stale-Reuse", C["fk"], "s"),
-             ("lean_patchkv", "PatchKV", C["pk"], "^"), ("lean_patchkv_t16", "PatchKV-T16", C["t16"], "D")]
+             ("lean_patchkv", "RefitKV", C["pk"], "^"), ("lean_patchkv_t16", "RefitKV-T16", C["t16"], "D")]
     have = [(t, n) for t, n in pairs if (RUNS / f"queue_32k_load_{t}.json").exists()]
     if not have:
         return

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds Lean-PatchKV v2 evaluation tables (LaTeX) from runs/lean_v2/*.json."""
+"""Builds Lean-RefitKV v2 evaluation tables (LaTeX) from runs/lean_v2/*.json."""
 from __future__ import annotations
 
 import json
@@ -51,7 +51,7 @@ def build_accuracy() -> None:
         )
     tex = r"""\begin{table*}[t]
 \centering
-\caption{Output fidelity across 24 sessions per model after a 6-step projected LoRA-TTT commit. KL (nats) is measured against projected full re-prefill. Cert.\ is the share of pages certified exact. GSM8K columns give drift from the base model without and with projection. Red.\ (\%) and Wins (of 24) list pure PatchKV / PatchKV-T16 against ForkKV-Proj, and Top-1 (\%) lists ForkKV-Proj / PatchKV-T16.}
+\caption{Output fidelity across 24 sessions per model after a 6-step projected LoRA-TTT commit. KL (nats) is measured against projected full re-prefill. Cert.\ is the share of pages certified exact. GSM8K columns give drift from the base model without and with projection. Red.\ (\%) and Wins (of 24) list pure RefitKV / RefitKV-T16 against ForkKV-Proj, and Top-1 (\%) lists ForkKV-Proj / RefitKV-T16.}
 \label{tab:main_accuracy}
 \footnotesize
 \renewcommand{\arraystretch}{0.95}
@@ -60,7 +60,7 @@ def build_accuracy() -> None:
 \toprule
 & & & \multicolumn{1}{c}{\textbf{GSM8K KL}} & \multicolumn{4}{c}{\textbf{Output KL Against Re-Prefill}} & & & \\
 \cmidrule(lr){4-4}\cmidrule(lr){5-8}
-\textbf{Model} & \textbf{KV} & \textbf{Cert.\ (\%)} & \textbf{Unproj.\ / Proj.} & \textbf{ForkKV-Proj} & \textbf{Stale-T16} & \textbf{PatchKV} & \textbf{PatchKV-T16} & \textbf{Red.\ (\%)} & \textbf{Wins} & \textbf{Top-1 (\%)} \\
+\textbf{Model} & \textbf{KV} & \textbf{Cert.\ (\%)} & \textbf{Unproj.\ / Proj.} & \textbf{ForkKV-Proj} & \textbf{Stale-T16} & \textbf{RefitKV} & \textbf{RefitKV-T16} & \textbf{Red.\ (\%)} & \textbf{Wins} & \textbf{Top-1 (\%)} \\
 \midrule
 """ + "\n".join(rows) + r"""
 \bottomrule
@@ -76,7 +76,7 @@ MODE_NAMES = [
     ("full_reprefill", "Full Re-Prefill"), ("full_reprefill_cow", "Full Re-Prefill (CoW)"),
     ("forkkv_proj", "ForkKV-Proj"), ("stale_t16", "Stale-T16"),
     ("cacheblend_15", "CacheBlend-15\\%"), ("cacheblend_15_cow", "CacheBlend-15\\% (CoW)"),
-    ("lean_patchkv", "PatchKV"), ("lean_patchkv_t16", "PatchKV-T16"),
+    ("lean_patchkv", "RefitKV"), ("lean_patchkv_t16", "RefitKV-T16"),
 ]
 
 
@@ -137,7 +137,7 @@ def build_queue() -> None:
         body.pop()
     tex = r"""\begin{table*}[t]
 \centering
-\caption{Live 32K multi-session queue on one H100 (mean over three Poisson seeds at 0.5 requests per second, two sessions per model). All eight methods share identical projected adapters and arrival traces. Rows marked (CoW) give replay baselines the same dirty-page rollback as PatchKV. TTFT includes queueing. Joint lists requests of 20 meeting both 500\,ms TTFT and KL at most 0.10 / 0.20\,nats. P50, P99, Commit (mean of swap and TTT), and Undo are in ms, Swap/TTT KL is measured on the first request after each event, and Peak is peak GPU HBM in GiB.}
+\caption{Live 32K multi-session queue on one H100 (mean over three Poisson seeds at 0.5 requests per second, two sessions per model). All eight methods share identical projected adapters and arrival traces. Rows marked (CoW) give replay baselines the same dirty-page rollback as RefitKV. TTFT includes queueing. Joint lists requests of 20 meeting both 500\,ms TTFT and KL at most 0.10 / 0.20\,nats. P50, P99, Commit (mean of swap and TTT), and Undo are in ms, Swap/TTT KL is measured on the first request after each event, and Peak is peak GPU HBM in GiB.}
 \label{tab:online_slo}
 \footnotesize
 \renewcommand{\arraystretch}{0.94}

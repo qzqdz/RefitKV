@@ -2,7 +2,7 @@
 """Generates the 3-panel Empirical Motivation figure (Figure 2 on Page 2) at 1:1 PVLDB
 textwidth (7.0 inches) from authentic measured JSON reports and Qwen3-4B K-Norm weights:
   (a) Subspace separation between shared-prefix and active session KV pages (6 models)
-  (b) Dual-pool decode attention overhead vs. single-pool PatchKV on H100 (T = 8,192)
+  (b) Dual-pool decode attention overhead vs. single-pool RefitKV on H100 (T = 8,192)
   (c) Zero-update BF16 key-norm distortion across Qwen3-4B layers (Naive Division vs. Damped RMS)
 """
 

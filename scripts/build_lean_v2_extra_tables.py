@@ -33,17 +33,17 @@ def main() -> None:
         f"Unconstrained LoRA (Re-Prefill) & \\textbf{{{u['adapted_task_nll']:.3f}}} & 100.0 & {u['gsm8k_kl_drift']:.4f} & {u['gsm8k_token_parity_pct']:.1f} & -- & -- \\\\",
         f"Projected LoRA (Re-Prefill) & {pr['adapted_task_nll']:.3f} & {_kept(pr['adapted_task_nll'])} & \\textbf{{{pr['gsm8k_kl_drift']:.4f}}} & \\textbf{{{pr['gsm8k_token_parity_pct']:.1f}}} & 0.0000 & 100.0 \\\\",
         f"ForkKV-Proj (stale cache) & {fk['adapted_task_nll']:.3f} & {_kept(fk['adapted_task_nll'])} & {pr['gsm8k_kl_drift']:.4f} & {pr['gsm8k_token_parity_pct']:.1f} & {fk['kl_vs_projected_reprefill']:.4f} & {fk['top1_vs_projected_reprefill_pct']:.1f} \\\\",
-        f"\\textbf{{PatchKV}} & {ln['adapted_task_nll']:.3f} & {_kept(ln['adapted_task_nll'])} & {pr['gsm8k_kl_drift']:.4f} & {pr['gsm8k_token_parity_pct']:.1f} & {ln['kl_vs_projected_reprefill']:.4f} & {ln['top1_vs_projected_reprefill_pct']:.1f} \\\\",
-        f"\\textbf{{PatchKV-T16}} & {t16['adapted_task_nll']:.3f} & {_kept(t16['adapted_task_nll'])} & {pr['gsm8k_kl_drift']:.4f} & {pr['gsm8k_token_parity_pct']:.1f} & \\textbf{{{t16['kl_vs_projected_reprefill']:.4f}}} & \\textbf{{{t16['top1_vs_projected_reprefill_pct']:.1f}}} \\\\",
+        f"\\textbf{{RefitKV}} & {ln['adapted_task_nll']:.3f} & {_kept(ln['adapted_task_nll'])} & {pr['gsm8k_kl_drift']:.4f} & {pr['gsm8k_token_parity_pct']:.1f} & {ln['kl_vs_projected_reprefill']:.4f} & {ln['top1_vs_projected_reprefill_pct']:.1f} \\\\",
+        f"\\textbf{{RefitKV-T16}} & {t16['adapted_task_nll']:.3f} & {_kept(t16['adapted_task_nll'])} & {pr['gsm8k_kl_drift']:.4f} & {pr['gsm8k_token_parity_pct']:.1f} & \\textbf{{{t16['kl_vs_projected_reprefill']:.4f}}} & \\textbf{{{t16['top1_vs_projected_reprefill_pct']:.1f}}} \\\\",
     ])
 
     q_rows_spec = [
         ("full_reprefill", "Full Re-Prefill", False),
         ("forkkv_proj", "ForkKV-Proj", False),
         ("legacy_window_patchkv", "Unbatched 512-SVD, approx.\\ undo", False),
-        ("lean_patchkv_1fwd128_cow", "PatchKV (128-tok probe, CoW)", True),
-        ("lean_patchkv_t16_1fwd128_cow", "PatchKV-T16 (128-tok probe, CoW)", True),
-        ("lean_patchkv_0fwd_cow", "PatchKV (0-forward probe, CoW)", True),
+        ("lean_patchkv_1fwd128_cow", "RefitKV (128-tok probe, CoW)", True),
+        ("lean_patchkv_t16_1fwd128_cow", "RefitKV-T16 (128-tok probe, CoW)", True),
+        ("lean_patchkv_0fwd_cow", "RefitKV (0-forward probe, CoW)", True),
     ]
     part_b_lines = []
     for key, label, bold in q_rows_spec:
