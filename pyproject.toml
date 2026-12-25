@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "ltkv"
 version = "0.1.0"
-description = "RefitKV: In-Place KV Cache Patching for Online LoRA Serving (PVLDB Vol. 20 / VLDB 2027)"
+description = "RefitKV: In-Place KV Cache Patching for Online LoRA LLM Serving (PVLDB Vol. 20 / VLDB 2027)"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = ["torch>=2.2"]

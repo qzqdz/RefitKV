@@ -1,6 +1,6 @@
 # RefitKV
 
-Official code and Triton kernel release for **RefitKV: In-Place KV Cache Patching for Online LoRA Serving** (PVLDB Vol. 20 / VLDB 2027).
+Official code and Triton kernel release for **RefitKV: In-Place KV Cache Patching for Online LoRA LLM Serving** (PVLDB Vol. 20 / VLDB 2027).
 
 **Authors:** Yu Yan, Yinghan Shen\*, and Xuhui Jiang (DataArc Tech, Shenzhen, China) — \*Corresponding author (`shenyinghan@dataarctech.com`).
 
@@ -42,7 +42,7 @@ Tested with PyTorch 2.11 and Triton 3.6 on NVIDIA H100 (80 GB) GPUs.
 
 ```bibtex
 @article{yan2027refitkv,
-  title={RefitKV: In-Place KV Cache Patching for Online LoRA Serving},
+  title={RefitKV: In-Place KV Cache Patching for Online LoRA LLM Serving},
   author={Yan, Yu and Shen, Yinghan and Jiang, Xuhui},
   journal={Proceedings of the VLDB Endowment},
   volume={20},
